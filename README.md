@@ -51,8 +51,4 @@ npm.cmd start
 
 `npm.cmd test`를 실행하려면 로컬 MongoDB가 `127.0.0.1:27017`에서 실행 중이어야 합니다.
 
-## Cloudflare Tunnel
-
-[공개 블로그](https://k3rn.c01.kr/)의 터널은 `http://127.0.0.1:4321`에만 연결하세요. 관리자 최초 설정 포트와 MongoDB 포트는 공개하지 마세요. 외부에서 접속하려면 이 PC에서 MongoDB, 블로그 서버, cloudflared가 모두 실행 중이어야 합니다.
-
 [테마 라이선스](LICENSE-Shirone.txt) · [그림 제작 기록](docs/image-prompts.txt)
