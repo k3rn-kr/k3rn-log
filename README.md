@@ -1,5 +1,7 @@
 # k3rn
 
+[k3rn.c01.kr](https://k3rn.c01.kr/)에서 사용 중인 블로그 소스 코드입니다.
+
 [Shirone](https://github.com/LyraVoid/Shirone) 테마와 Astro로 만든 한국어 개인 블로그입니다. Node.js 서버가 MongoDB에 저장한 글과 프로필을 표시합니다. 관리 화면에서 저장하면 별도 빌드 없이 반영됩니다.
 
 [Android 앱 소스와 빌드 안내](mobile/README.md)
