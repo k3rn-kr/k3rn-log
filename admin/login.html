@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>관리자 로그인 · k3rn</title>
+  <link rel="stylesheet" href="/manage/manage.css">
+  <script type="module" src="/manage/login.js"></script>
+</head>
+<body class="access">
+  <main class="entry">
+    <div class="sky"><span class="logo">k3rn</span></div>
+    <section>
+      <h1>관리자 로그인</h1>
+      <p class="description">블로그를 관리하려면 관리자 계정으로 로그인하세요.</p>
+      <form id="access">
+        <label>아이디<input name="username" value="k3rn" autocomplete="username" readonly></label>
+        <label>비밀번호<input type="password" name="password" minlength="1" autocomplete="current-password" placeholder="비밀번호 입력" required></label>
+
+        <p role="alert" class="error"></p>
+        <button class="primary" type="submit">로그인</button>
+      </form>
+      <a class="back" href="/">블로그로 돌아가기</a>
+      <noscript>이 화면을 이용하려면 자바스크립트가 필요해요.</noscript>
+    </section>
+  </main>
+</body>
+</html>

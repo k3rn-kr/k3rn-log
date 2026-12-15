@@ -1,0 +1,27 @@
+main:lang(ko) :where(h1, h2, h3, p) {
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+
+.live-empty-widget, [data-live-archive] [hidden] {display:none!important}
+.live-social, .live-tag, .live-category {
+  display:inline-flex; align-items:center; gap:.6rem; min-height:2rem;
+  padding:.3rem .78rem; border-radius:var(--shape-corner-full);
+  background:var(--surface-container); color:var(--on-surface);
+  font:var(--m3e-type-label-large); white-space:nowrap;
+}
+.live-social {padding:0; width:2.65rem; height:2.65rem; justify-content:center; color:var(--primary)}
+.live-category small {opacity:.75}
+.m3-blog-categorylist .live-category {background:transparent;justify-content:space-between}
+:is(.live-social,.live-tag,.live-category):hover {background:var(--secondary-container)}
+
+/* Shirone uses the portrait artwork up to 1024px, including landscape tablets. */
+@media (max-width: 1023.98px) and (min-aspect-ratio: 3/5) {
+  .banner-stage__image {
+    object-position: center 77% !important;
+  }
+
+  .banner-stage__copy--home {
+    translate: 0 -12%;
+  }
+}

@@ -1,0 +1,334 @@
+.community-account,
+.community-close,
+.community-action,
+.community-link,
+.community-delete,
+.community-manage {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  gap: 0.375rem;
+  min-height: 2.5rem;
+  border-radius: var(--shape-corner-full);
+  padding: 0 0.75rem;
+  font: var(--m3e-type-label-large);
+  color: var(--primary);
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color var(--m3e-duration-short), color var(--m3e-duration-short);
+}
+
+.community-account,
+.community-close {
+  color: var(--on-surface);
+}
+
+.community-account--signed-in {
+  color: var(--primary);
+}
+
+.community-account span {
+  max-width: 5rem;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+:is(.community-account, .community-close) svg {
+  flex: none;
+  width: 1.25rem;
+  height: 1.25rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* Leave room for the theme's centered navigation and expandable search. */
+@media (max-width: 28rem), (64rem <= width < 79rem) {
+  .community-account {
+    width: 2.5rem;
+    padding: 0;
+  }
+
+  .community-account span {
+    display: none;
+  }
+}
+
+@media (64rem <= width < 72rem) {
+  #navbar .top-app-bar__search-shell--expanded {
+    width: clamp(8rem, 50vw - 24rem, 12rem);
+  }
+}
+
+@media (max-width: 22.5rem) {
+  #navbar > div:has(.community-account) {
+    padding-inline: 0.375rem;
+    gap: 0;
+  }
+}
+
+.community-account:focus-visible,
+:is(.community-dialog, .community-comments) :is(a, button, input, textarea):focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+}
+
+.community-action,
+.community-manage {
+  padding-inline: 1.25rem;
+  color: var(--on-primary);
+  background: var(--primary);
+  font-weight: 600;
+}
+
+.community-secondary {
+  background: var(--secondary-container);
+  color: var(--on-secondary-container);
+}
+
+.community-delete {
+  margin-inline-start: auto;
+  color: var(--on-surface-variant);
+}
+
+:is(.community-comments, .community-dialog) button:disabled {
+  cursor: default;
+  opacity: 0.55;
+}
+
+@media (hover: hover) {
+  :is(.community-close, .community-link):enabled:hover {
+    background: var(--btn-regular-bg-hover);
+  }
+
+  .community-delete:enabled:hover {
+    background: var(--error-container);
+    color: var(--on-error-container);
+  }
+
+  .community-action:enabled:hover,
+  .community-manage:hover {
+    box-shadow: inset 0 0 0 100px color-mix(in srgb, currentColor 9%, transparent);
+  }
+}
+
+.community-row,
+.community-guest,
+.community-alternative {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  justify-content: space-between;
+  font: var(--m3e-type-body-medium);
+}
+
+.community-dialog,
+.community-comments {
+  color: var(--on-surface);
+  overflow-wrap: anywhere;
+  word-break: keep-all;
+}
+
+:is(.community-dialog, .community-comments) h2 {
+  font: var(--m3e-type-title-large);
+  font-weight: 650;
+}
+
+html:has(.community-dialog[open]) {
+  overflow: hidden;
+}
+
+.community-dialog {
+  margin: auto;
+  width: min(25rem, 100% - 2rem);
+  max-height: calc(100dvh - 2rem);
+  overscroll-behavior: contain;
+  border-radius: var(--shape-corner-xl);
+  padding: 0;
+  background: var(--float-panel-bg);
+  box-shadow: var(--m3e-elevation-4);
+}
+
+.community-dialog::backdrop {
+  background: rgb(0 0 0 / 44%);
+}
+
+.community-panel,
+.community-credentials,
+.community-field {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1rem;
+}
+
+.community-panel {
+  padding: 1.5rem;
+}
+
+.community-close {
+  width: 2.5rem;
+  padding: 0;
+}
+
+.community-credentials :is(.community-action, .community-manage) {
+  min-height: 2.75rem;
+}
+
+.community-field {
+  gap: 0.375rem;
+  font: var(--m3e-type-label-large);
+}
+
+.community-field small,
+.community-counter,
+.community-byline time {
+  font: var(--m3e-type-body-small);
+  color: var(--on-surface-variant);
+  font-variant-numeric: tabular-nums;
+}
+
+.community-field input,
+.community-compose textarea {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  border-radius: var(--shape-corner-m);
+  background: var(--field-filled-bg);
+  border: 1px solid var(--outline-variant);
+  color: var(--on-surface);
+  caret-color: var(--primary);
+  font: var(--m3e-type-body-large);
+  font-size: max(16px, 1rem);
+  padding: 0.75rem 1rem;
+}
+
+.community-guest,
+.community-alternative {
+  flex-wrap: wrap;
+  color: var(--on-surface-variant);
+}
+
+.community-alternative {
+  justify-content: center;
+  gap: 0.25rem;
+}
+
+.community-comments {
+  background: var(--card-bg);
+  border-radius: var(--shape-corner-l);
+  padding: 1.5rem;
+  margin-block-end: 1rem;
+  scroll-margin-top: 5rem;
+}
+
+@media (min-width: 48rem) {
+  .community-comments {
+    padding-inline: 2.25rem;
+  }
+}
+
+.community-comments h2 {
+  display: flex;
+  align-items: center;
+  margin-bottom: 1rem;
+}
+
+.community-comments h2::before {
+  content: "";
+  width: 0.25rem;
+  height: 1.25rem;
+  margin-right: 0.625rem;
+  border-radius: var(--shape-corner-full);
+  background: var(--primary);
+}
+
+.community-comments h2 span {
+  margin-left: 0.5rem;
+  color: var(--primary);
+}
+
+.community-guest {
+  padding: 1rem;
+  border-radius: var(--shape-corner-m);
+  background: var(--btn-regular-bg);
+  justify-content: flex-start;
+}
+
+.community-guest span {
+  margin-right: auto;
+}
+
+@media (max-width: 37.5rem) {
+  .community-guest span {
+    width: 100%;
+  }
+}
+
+.community-compose textarea {
+  resize: vertical;
+  min-height: 6rem;
+  line-height: 1.6;
+  margin-bottom: 0.5rem;
+}
+
+.community-user {
+  min-width: 0;
+  font: var(--m3e-type-title-small);
+  font-weight: 600;
+  word-break: break-all;
+}
+
+.community-counter {
+  flex: none;
+  margin-left: auto;
+}
+
+.community-status,
+.community-error {
+  font: var(--m3e-type-body-medium);
+  color: var(--on-surface-variant);
+}
+
+.community-status {
+  margin-top: 1rem;
+}
+
+.community-error {
+  color: var(--error);
+}
+
+:is(.community-status, .community-error):empty {
+  display: none;
+}
+
+.community-list {
+  list-style: none;
+  padding: 0;
+}
+
+.community-list li {
+  border-top: 1px solid var(--line-divider);
+  margin-top: 1rem;
+  padding-top: 1rem;
+}
+
+.community-byline {
+  justify-content: flex-start;
+  gap: 0.25rem 0.625rem;
+  flex-wrap: wrap;
+}
+
+.community-role {
+  font: var(--m3e-type-label-medium);
+  color: var(--primary);
+}
+
+.community-text {
+  margin-top: 0.5rem;
+  font: var(--m3e-type-body-large);
+  line-height: 1.65;
+  white-space: pre-wrap;
+}

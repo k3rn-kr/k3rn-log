@@ -1,0 +1,37 @@
+{
+  "name": "k3rn-blog",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "astro dev --host 127.0.0.1 --port 4322",
+    "build": "astro build",
+    "check": "astro check",
+    "start": "node scripts/serve.mjs",
+    "migrate": "node scripts/migrate.mjs",
+    "test": "node --test tests/*.test.mjs"
+  },
+  "dependencies": {
+    "@iconify-json/simple-icons": "1.2.107",
+    "cheerio": "1.1.2",
+    "github-slugger": "2.0.0",
+    "markdown-it": "15.1.0",
+    "mongodb": "7.10.0",
+    "pagefind": "1.6.0",
+    "sanitize-html": "2.18.2",
+    "sirv": "3.0.2",
+    "yaml": "2.9.1"
+  },
+  "devDependencies": {
+    "@astrojs/check": "0.9.12",
+    "@astrojs/svelte": "9.1.6",
+    "@material/material-color-utilities": "0.4.0",
+    "astro": "7.4.13",
+    "sharp": "^0.35.5",
+    "shirones": "0.1.7",
+    "svelte": "^5.57.3",
+    "typescript": "^6.0.3"
+  },
+  "optionalDependencies": {
+    "node-win-x64": "26.13.0"
+  }
+}
